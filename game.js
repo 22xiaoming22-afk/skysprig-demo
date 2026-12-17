@@ -8,7 +8,7 @@ const words = [
 const questions = [
   { answer: 2, options: [1, 2, 0] },
   { answer: 0, options: [2, 1, 0] },
-  { answer: 1, options: [1, 0, 2] },
+  { answer: 1, options: [1, 0, 2], sentence: true },
 ];
 
 const game = document.querySelector("#game");
@@ -51,10 +51,11 @@ function render(moveFocus = false) {
   } else {
     const question = questions[step];
     const word = words[question.answer];
+    const prompt = question.sentence ? word.sentence : word.en;
     game.innerHTML = `
       <div class="center">
-        <p class="status">${bilingual("Pick the picture", "看字選圖")} · ${step + 1} / ${questions.length}</p>
-        <h2 class="word" id="step-title" tabindex="-1" lang="en">${word.en}</h2>
+        <p class="status">${question.sentence ? bilingual("Read and pick", "讀句選圖") : bilingual("Pick the picture", "看字選圖")} · ${step + 1} / ${questions.length}</p>
+        <h2 class="word" id="step-title" tabindex="-1" lang="en">${prompt}</h2>
       </div>
       <div class="choices" role="group" aria-label="圖片選項">
         ${question.options.map((option) => {
@@ -64,7 +65,7 @@ function render(moveFocus = false) {
         }).join("")}
       </div>
       <p class="feedback center" role="status">${feedback === "correct"
-        ? `${bilingual("You found it!", "答對了！")} ${bilingual(word.en, word.zh)}`
+        ? `${bilingual("You found it!", "答對了！")} ${bilingual(prompt, question.sentence ? word.translation : word.zh)}`
         : feedback === "retry" ? bilingual("Look closely. Try again.", "再看看圖片，試一次。") : ""}</p>
       <div class="actions">
         ${audioButton()}
@@ -88,7 +89,9 @@ function speak() {
     status.innerHTML = bilingual("English audio is unavailable on this device.", "這個裝置目前無法播放英文語音。");
     return;
   }
-  const text = stage === "learn" ? `${words[step].en}. ${words[step].sentence}` : words[questions[step].answer].en;
+  const question = questions[step];
+  const word = stage === "learn" ? words[step] : words[question.answer];
+  const text = stage === "learn" ? `${word.en}. ${word.sentence}` : question.sentence ? word.sentence : word.en;
   const speech = new SpeechSynthesisUtterance(text);
   speech.voice = voice;
   speech.rate = 0.85;

@@ -3,19 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="雲島冒險記公開展示，先認識三個單字，再玩看字選圖。">
-  <title>燈籠小徑 · 雲島冒險記</title>
+  <meta name="description" content="雲島冒險記公開展示。探索雲島、佈置 My Room，或走進燈籠小徑練習英文。">
+  <title>雲島冒險記 · Skysprig Adventures</title>
   <link rel="stylesheet" href="./style.css">
   <script defer src="./game.js"></script>
+  <script defer src="./showcase.js"></script>
 </head>
 <body>
   <main class="shell">
     <header>
-      <span class="brand">☁ 雲島冒險記</span>
-      <button id="hints" class="quiet" type="button" aria-pressed="true">中文提示</button>
+      <a class="brand" href="#home">☁ 雲島冒險記</a>
+      <nav aria-label="展示導覽">
+        <a href="#island">雲島探索</a>
+        <a href="#room" lang="en">My Room</a>
+        <a href="#trail">燈籠小徑</a>
+      </nav>
     </header>
-    <section class="panel" aria-labelledby="title">
-      <div class="intro"><h1 id="title">燈籠小徑</h1><span lang="en">Lantern Trail</span></div>
+    <section id="home" data-screen aria-labelledby="home-title">
+      <div class="welcome">
+        <p lang="en">SKYSPRIG ADVENTURES</p>
+        <h1 id="home-title" tabindex="-1">雲島冒險記</h1>
+        <p>探索浮島、佈置自己的房間，沿著燈籠小徑練習英文。</p>
+      </div>
+      <div class="showcases">
+        <a class="showcase-card" href="#island">
+          <img class="card-art" src="./assets/cloudhaven.webp" alt="正式畫面：玩家與靈寵站在浮島木屋旁">
+          <span class="card-copy"><strong>雲島探索</strong><span>採集木材，修好路標。</span></span>
+        </a>
+        <a class="showcase-card" href="#room">
+          <img class="card-art" src="./assets/my-room.webp" alt="正式畫面：角色和雲狐站在佈置好的房間裡">
+          <span class="card-copy"><strong lang="en">My Room</strong><span>擺家具，佈置小木屋。</span></span>
+        </a>
+        <a class="showcase-card" href="#trail">
+          <img class="card-art" src="./assets/lantern-trail-v2.webp" alt="正式畫面：燈籠小徑的聽音選圖題">
+          <span class="card-copy"><strong>燈籠小徑</strong><span>先學單字，再看字選圖。</span></span>
+        </a>
+      </div>
+      <figure class="cave-preview">
+        <img src="./assets/big-rock-cave.webp" alt="角色在岩石洞穴裡遇到怪物" loading="lazy">
+        <figcaption><strong>洞穴探險</strong><span>開發畫面預覽</span></figcaption>
+      </figure>
+    </section>
+    <section id="island" class="panel" data-screen hidden aria-labelledby="island-title">
+      <div class="intro"><h1 id="island-title" tabindex="-1">雲島探索</h1><span lang="en">Explore the Island</span></div>
+      <p>點草地移動，到樹旁撿兩份木材，再到路標旁修好它。</p>
+      <div id="island-map" class="island-map" role="group" aria-label="雲島地圖"></div>
+      <div class="actions">
+        <button id="gather" type="button">撿木材</button>
+        <button id="repair" type="button">修路標</button>
+        <button id="reset-island" class="quiet" type="button">重新探索</button>
+      </div>
+      <p id="island-status" class="scene-status" role="status"></p>
+    </section>
+    <section id="room" class="panel" data-screen hidden aria-labelledby="room-title">
+      <div class="intro"><h1 id="room-title" tabindex="-1" lang="en">My Room</h1><span lang="zh-Hant">我的房間</span></div>
+      <p>選一件家具，再點地板放下。點已擺好的家具可以移動或收回。</p>
+      <div id="room-palette" class="actions palette" role="group" aria-label="可擺放的家具"></div>
+      <div id="room-floor" class="room-floor" role="group" aria-label="小木屋地板"></div>
+      <div class="actions">
+        <button id="remove-furniture" class="quiet" type="button">收回所選家具</button>
+        <button id="reset-room" class="quiet" type="button">重置房間</button>
+      </div>
+      <p id="room-status" class="scene-status" role="status"></p>
+    </section>
+    <section id="trail" class="panel" data-screen hidden aria-labelledby="title">
+      <div class="intro trail-intro">
+        <div><h1 id="title" tabindex="-1">燈籠小徑</h1><span lang="en">Lantern Trail</span></div>
+        <button id="hints" class="quiet" type="button" aria-pressed="true">中文提示</button>
+      </div>
       <div id="game"></div>
     </section>
     <noscript><p>開啟 JavaScript 即可試玩。</p></noscript>
