@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  font-family: system-ui, "PingFang TC", sans-serif;
+  background: #111e20;
+  color: #fff5dd;
+  line-height: 1.5;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 15% 0%, #2d5048, transparent 52%),
+              radial-gradient(ellipse at 100% 90%, #304750, transparent 48%);
+}
+.shell { width: min(100% - 2rem, 47rem); margin-inline: auto; padding-block: 1.4rem 3rem; }
+header, .actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.brand { font-weight: 750; letter-spacing: .06em; }
+.panel { margin-top: 1rem; padding: clamp(1rem, 5vw, 2.6rem); border: 1px solid #ad9870; border-radius: 1.5rem; background: #182a2bef; }
+.intro { padding-bottom: 1.15rem; margin-bottom: 1.25rem; border-bottom: 1px solid #75807a; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 7vw, 3.8rem); line-height: 1.1; }
+.intro span, .status { color: #efd4a1; }
+.center { text-align: center; padding-block: .65rem 1.5rem; }
+.illustration { font-size: clamp(5rem, 18vw, 9rem); line-height: 1.25; margin-block: .4rem; }
+.word { font-size: clamp(2rem, 8vw, 3.9rem); line-height: 1.15; }
+.translation { margin-top: .25rem; font-weight: 650; }
+.example { margin-top: .8rem; }
+button { min-height: 2.8rem; padding: .6rem .95rem; border-radius: .65rem; border: 1px solid #dec38d; font: inherit; font-weight: 750; background: #f1d59d; color: #192522; cursor: pointer; }
+button:focus-visible { outline: 3px solid #b6eed4; outline-offset: 4px; }
+button.quiet, button.pick { color: #fff5dd; background: #253b3a; border-color: #919b89; }
+button.quiet[aria-pressed="false"] { color: #e5e7df; }
+button:disabled { cursor: default; opacity: .72; }
+.actions { justify-content: center; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.35rem, 2vw, .8rem); margin-block: 1rem; }
+button.pick { padding: .25rem; min-height: 4.5rem; font-size: clamp(1.8rem, 9vw, 4rem); }
+button.pick.correct { background: #314e3e; border: 2px solid #b6eed4; opacity: 1; }
+.feedback { min-height: 3.1rem; font-weight: 650; }
